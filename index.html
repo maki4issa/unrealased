@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09070d"><title>UNRELEASED</title>
-<meta name="application-name" content="UNRELEASED"><link rel="manifest" href="./manifest.webmanifest"><meta name="version" content="7.0.0"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="application-name" content="UNRELEASED"><link rel="manifest" href="./manifest.webmanifest"><meta name="version" content="7.1.0"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <meta name="description" content="UNRELEASED — discover artists, rare music and authorized collections.">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="UNRELEASED"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
@@ -56,12 +56,12 @@ button:focus-visible,input:focus-visible,.artist:focus-visible{outline:2px solid
 <div id="homeTrackArchive" class="list"></div><div class="rowcards" hidden><div class="tile" role="button" tabindex="0" onclick="openArtist('XXXTentacion')" onkeydown="tileKey(event,'XXXTentacion')"><div class="cover">17</div><div><b>Rare collection</b><small>XXXTentacion</small></div></div><div class="tile" role="button" tabindex="0" onclick="openArtist('Juice WRLD')" onkeydown="tileKey(event,'Juice WRLD')"><div class="cover">JW</div><div><b>Archive picks</b><small>Juice WRLD</small></div></div><div class="tile" role="button" tabindex="0" onclick="openArtist('Frank Ocean')" onkeydown="tileKey(event,'Frank Ocean')"><div class="cover">BO</div><div><b>Studio cuts</b><small>Frank Ocean</small></div></div><div class="tile" role="button" tabindex="0" onclick="openArtist('NBA YoungBoy')" onkeydown="tileKey(event,'NBA YoungBoy')"><div class="cover">NBA</div><div><b>Deep cuts</b><small>NBA YoungBoy</small></div></div></div>
 </section>
 <section id="search" class="page"><h2>Search</h2><div class="searchbox">⌕ <input id="q" type="search" autocomplete="off" placeholder="Search artists..." oninput="renderSearch()"><button class="clearsearch" id="clearSearch" onclick="clearSearch()" aria-label="Clear search">×</button></div><div id="searchCount" class="resultcount" aria-live="polite"></div><div id="searchResults" class="list"></div></section>
-<section id="leaks" class="page"><div class="pill">UNRELEASED ARCHIVE</div><h2>Artist catalogue</h2><div class="cards" id="allArtists"></div><h2>Unreleased track links</h2><div id="archiveTracks" class="list"></div><p class="note">Dodaj samo povezave do posnetkov, ki jih imaš pravico deliti, ali do gradiva, ki ga je izvajalec odobril. Povezave se shranijo v tej napravi.</p></section>
+<section id="leaks" class="page"><div class="pill">UNRELEASED ARCHIVE</div><h2>Unreleased-first artist catalogue</h2><div class="cards" id="allArtists"></div><h2>Artist-approved unreleased tracks</h2><div id="archiveTracks" class="list"></div><p class="note">Dodaj samo povezave do posnetkov, ki jih imaš pravico deliti, ali do gradiva, ki ga je izvajalec odobril. Povezave se shranijo v tej napravi.</p></section>
 <section id="library" class="page"><h2>Your Library</h2><div class="sectionhead"><span class="sub">Saved artists & favourites</span></div><div id="libraryItems" class="list"></div></section>
 <section id="liked" class="page"><h2>Liked</h2><div id="likedItems" class="list"></div></section>
 <section id="artistPage" class="page"><button class="secondary" onclick="go(previousPage==='artistPage'?'home':previousPage)">‹ Back</button><div id="artistProfile" class="profile show"></div></section>
 </main>
-<div class="bottom"><div class="now"><div class="nowart">♫</div><div class="nowinfo"><b id="trackTitle">Choose a track</b><small id="trackArtist">Music catalogue not connected</small></div><button class="playbtn" onclick="demoPlay()" id="playIcon">▶</button><button class="playbtn" onclick="nextTrack()">»</button></div><nav class="nav"><button class="navbtn active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button><button class="navbtn" data-page="search" onclick="go('search')"><span>⌕</span>Search</button><button class="navbtn" data-page="leaks" onclick="go('leaks')"><span>◈</span>Unreleased</button><button class="navbtn" data-page="library" onclick="go('library')"><span>▤</span>Library</button><button class="navbtn" data-page="liked" onclick="go('liked')"><span>♡</span>Liked</button></nav></div>
+<div class="bottom"><div class="now"><div class="nowart">♫</div><div class="nowinfo"><b id="trackTitle">Choose a track</b><small id="trackArtist">Add artist-approved track links</small></div><button class="playbtn" onclick="demoPlay()" id="playIcon">▶</button><button class="playbtn" onclick="nextTrack()">»</button></div><nav class="nav"><button class="navbtn active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button><button class="navbtn" data-page="search" onclick="go('search')"><span>⌕</span>Search</button><button class="navbtn" data-page="leaks" onclick="go('leaks')"><span>◈</span>Unreleased</button><button class="navbtn" data-page="library" onclick="go('library')"><span>▤</span>Library</button><button class="navbtn" data-page="liked" onclick="go('liked')"><span>♡</span>Liked</button></nav></div>
 <script>
 const artists=[
 {name:"XXXTentacion",key:"xxxtentacion",desc:"Artist collection"},
@@ -94,6 +94,48 @@ const artists=[
 {name:"Rod Wave",key:null,desc:"Soul-trap · Artist collection"},
 {name:"Eminem",key:null,desc:"Hip-hop · Artist collection"},
 {name:"Tyler, The Creator",key:null,desc:"Alternative hip-hop · Artist collection"}
+,
+{name:"Lil Wayne",key:null,desc:"Hip-hop · Artist collection"},
+{name:"J. Cole",key:null,desc:"Hip-hop · Artist collection"},
+{name:"Don Toliver",key:null,desc:"Melodic rap · Artist collection"},
+{name:"G Herbo",key:null,desc:"Chicago rap · Artist collection"},
+{name:"Gunna",key:null,desc:"Melodic trap · Artist collection"},
+{name:"Lil Yachty",key:null,desc:"Hip-hop · Artist collection"},
+{name:"Offset",key:null,desc:"Atlanta rap · Artist collection"},
+{name:"Quavo",key:null,desc:"Atlanta rap · Artist collection"},
+{name:"Migos",key:null,desc:"Atlanta rap · Artist collection"},
+{name:"Kodak Black",key:null,desc:"Florida rap · Artist collection"},
+{name:"NLE Choppa",key:null,desc:"Memphis rap · Artist collection"},
+{name:"Moneybagg Yo",key:null,desc:"Memphis rap · Artist collection"},
+{name:"Key Glock",key:null,desc:"Memphis rap · Artist collection"},
+{name:"YoungBoy Never Broke Again",key:null,desc:"Southern rap · Artist collection"},
+{name:"Quando Rondo",key:null,desc:"Southern rap · Artist collection"},
+{name:"SoFaygo",key:null,desc:"Melodic rap · Artist collection"},
+{name:"Baby Keem",key:null,desc:"Hip-hop · Artist collection"},
+{name:"Denzel Curry",key:null,desc:"Hip-hop · Artist collection"},
+{name:"JID",key:null,desc:"Hip-hop · Artist collection"},
+{name:"A Boogie wit da Hoodie",key:null,desc:"Melodic rap · Artist collection"},
+{name:"Fivio Foreign",key:null,desc:"Brooklyn drill · Artist collection"},
+{name:"Sheff G",key:null,desc:"Brooklyn drill · Artist collection"},
+{name:"Sleepy Hallow",key:null,desc:"Brooklyn drill · Artist collection"},
+{name:"Ice Spice",key:null,desc:"Rap · Artist collection"},
+{name:"Central Cee",key:null,desc:"UK rap · Artist collection"},
+{name:"Lil Tjay",key:null,desc:"Melodic rap · Artist collection"},
+{name:"NAV",key:null,desc:"Melodic trap · Artist collection"},
+{name:"PARTYNEXTDOOR",key:null,desc:"R&B · Artist collection"},
+{name:"Brent Faiyaz",key:null,desc:"R&B · Artist collection"},
+{name:"SZA",key:null,desc:"R&B · Artist collection"},
+{name:"Ty Dolla $ign",key:null,desc:"R&B · Artist collection"},
+{name:"Kid Cudi",key:null,desc:"Alternative hip-hop · Artist collection"},
+{name:"Mac Miller",key:null,desc:"Hip-hop · Artist collection"},
+{name:"Logic",key:null,desc:"Hip-hop · Artist collection"},
+{name:"ASAP Ferg",key:null,desc:"Hip-hop · Artist collection"},
+{name:"Joey Bada$$",key:null,desc:"Hip-hop · Artist collection"},
+{name:"Don Toliver",key:null,desc:"Melodic rap · Artist collection"},
+{name:"Sheck Wes",key:null,desc:"Hip-hop · Artist collection"},
+{name:"Cochise",key:null,desc:"Rap · Artist collection"},
+{name:"BabyTron",key:null,desc:"Rap · Artist collection"},
+{name:"Lucki",key:null,desc:"Alternative rap · Artist collection"}
 ];
 // User-added artist requests are stored locally on this device.
 try{const extra=JSON.parse(localStorage.getItem('unreleased-custom-artists')||'[]');if(Array.isArray(extra))for(const n of extra){if(typeof n==='string'&&n.trim()&&!artists.some(a=>a.name.toLowerCase()===n.trim().toLowerCase()))artists.push({name:n.trim(),key:null,desc:'Community artist request · Profile awaiting verified data'})}}catch(e){}
@@ -170,7 +212,7 @@ function toggleLike(n){liked.has(n)?liked.delete(n):liked.add(n);persistSet('unr
 function loadTracks(){try{const v=JSON.parse(localStorage.getItem('unreleased-track-links')||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
 function renderTrackRow(t){return '<div class="song"><div class="songart">♫</div><div class="songinfo"><b>'+esc(t.title)+'</b><small>'+esc(t.artist)+' · Link saved on this device</small></div><a class="track-open" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">Open ↗</a></div>'}
 function renderArtistTracks(name){const el=document.getElementById('artistTrackList');if(!el)return;const rows=loadTracks().filter(t=>t.artist===name);el.innerHTML=rows.length?rows.map(renderTrackRow).join(''):'<p class="note">No track links added yet. Add an authorized link below.</p>'}
-function renderArchiveTracks(){const all=loadTracks();const archive=document.getElementById('archiveTracks');if(archive)archive.innerHTML=all.length?all.slice().reverse().map(renderTrackRow).join(''):'<p class="note">The archive is empty. Open an artist profile to add an authorized track link.</p>';const home=document.getElementById('homeTrackArchive');if(home)home.innerHTML=all.length?all.slice().reverse().slice(0,3).map(renderTrackRow).join(''):'<p class="note">Your unreleased archive starts with artist-approved or personally owned track links.</p>'}
+function renderArchiveTracks(){const all=loadTracks();const archive=document.getElementById('archiveTracks');if(archive)archive.innerHTML=all.length?all.slice().reverse().map(renderTrackRow).join(''):'<p class="note">No authorized track links yet. Open an artist profile to add a link you own or have permission to share.</p>';const home=document.getElementById('homeTrackArchive');if(home)home.innerHTML=all.length?all.slice().reverse().slice(0,3).map(renderTrackRow).join(''):'<p class="note">Your unreleased archive is built from artist-approved or personally owned track links.</p>'}
 function saveTrack(event,name){event.preventDefault();const title=document.getElementById('trackTitleInput').value.trim();const raw=document.getElementById('trackUrlInput').value.trim();let url;try{url=new URL(raw)}catch(e){alert('Please enter a valid link.');return}if(!['http:','https:'].includes(url.protocol)){alert('Only web links are supported.');return}if(!title)return;const all=loadTracks();all.push({title:title,artist:name,url:url.href,addedAt:Date.now()});try{localStorage.setItem('unreleased-track-links',JSON.stringify(all))}catch(e){alert('Could not save this link on the device.');return}document.getElementById('trackForm').reset();renderArtistTracks(name);renderArchiveTracks()}
 function renderLibrary(){document.getElementById('libraryItems').innerHTML=[...saved].map(n=>`<div class="song"><div class="songart" role="button" tabindex="0" aria-label="Open ${esc(n)}" onclick="openArtist(decodeURIComponent('${enc(n)}'))" onkeydown="tileKey(event,decodeURIComponent('${enc(n)}'))">♫</div><div class="songinfo" role="button" tabindex="0" onclick="openArtist(decodeURIComponent('${enc(n)}'))" onkeydown="tileKey(event,decodeURIComponent('${enc(n)}'))"><b>${esc(n)}</b><small>Saved artist · Open profile</small></div><button class="heart" aria-label="Remove ${esc(n)} from library" onclick="saveArtist(decodeURIComponent('${enc(n)}'))">−</button></div>`).join('')||'<p class="note">Your library is empty.</p>'}
 function renderLiked(){document.getElementById('likedItems').innerHTML=[...liked].map(n=>`<div class="song"><div class="songart" role="button" tabindex="0" aria-label="Open ${esc(n)}" onclick="openArtist(decodeURIComponent('${enc(n)}'))" onkeydown="tileKey(event,decodeURIComponent('${enc(n)}'))">♥</div><div class="songinfo" role="button" tabindex="0" onclick="openArtist(decodeURIComponent('${enc(n)}'))" onkeydown="tileKey(event,decodeURIComponent('${enc(n)}'))"><b>${esc(n)}</b><small>Liked artist · Open profile</small></div><button class="heart" aria-label="Remove ${esc(n)} from liked" onclick="toggleLike(decodeURIComponent('${enc(n)}'))">×</button></div>`).join('')||'<p class="note">No favourites yet. Open an artist and tap ♡.</p>'}
