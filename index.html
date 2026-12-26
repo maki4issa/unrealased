@@ -2,10 +2,10 @@
 <html lang="sl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#09070d"><title>UNRELEASED</title>
-<meta name="application-name" content="UNRELEASED"><link rel="manifest" href="./manifest.webmanifest"><meta name="version" content="7.2.0"><link rel="apple-touch-icon" href="./icon.svg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<meta name="description" content="UNRELEASED — discover artists, rare music and authorized collections.">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="UNRELEASED"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#09070d"><title>UNIZDANO</title>
+<meta name="application-name" content="UNIZDANO"><link rel="manifest" href="./manifest.webmanifest"><meta name="version" content="7.2.0"><link rel="apple-touch-icon" href="./icon.svg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="description" content="UNIZDANO — discover artists, rare music and authorized collections.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="UNIZDANO"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{--bg:#08070b;--panel:#15121b;--panel2:#211927;--red:#ff174f;--purple:#8c35ff;--muted:#a59daa;--white:#f8f5fb}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#3b0d24 0,transparent 35%),radial-gradient(ellipse at 100% 30%,#261044 0,transparent 33%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
@@ -48,93 +48,155 @@ button:focus-visible,input:focus-visible,.artist:focus-visible{outline:2px solid
 .player-time{display:flex;justify-content:space-between;color:#9e94a3;font-size:9px;margin:-5px 5px 7px}.player-controls{display:flex;align-items:center;gap:5px}.player-controls button{border:0;background:transparent;color:#fff;font-size:18px;padding:4px;cursor:pointer}.player-controls .mainplay{background:#fff;color:#100d13;border-radius:50%;width:34px;height:34px;font-size:16px}.player-status{font-size:10px;color:#ff91b0;margin:3px 5px 7px}
 .album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.album-card{background:#17121c;border:1px solid #38253e;border-radius:13px;overflow:hidden;cursor:pointer}.album-card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.album-card b,.album-card small{display:block;padding:0 9px}.album-card b{font-size:12px;margin-top:8px}.album-card small{font-size:10px;color:var(--muted);padding-bottom:10px}
 
+
+/* UNIZDANO visual redesign v8 */
+:root{--bg:#07070a;--panel:#111116;--panel2:#1a1820;--red:#ff315d;--purple:#a56bff;--muted:#aaa6b2;--white:#faf9fc}
+body{background:#07070a;color:var(--white);background-image:radial-gradient(ellipse at 50% -18%,#45142c 0,transparent 46%),radial-gradient(ellipse at 100% 55%,#21113a 0,transparent 34%)}
+.app{max-width:560px;padding:env(safe-area-inset-top) 18px 150px}
+header{padding:22px 2px 24px}
+.logo{font-size:30px;letter-spacing:-1.8px;text-shadow:none}
+.logo span{color:#ff456e}
+.iconbtn{width:42px;height:42px;border-radius:50%;background:#17141d;border:1px solid #342b3b}
+h2{font-size:19px;letter-spacing:-.3px;margin:29px 0 14px;font-weight:850}
+.hero{height:250px;border:1px solid #684052;border-radius:25px;background-color:#17101c;box-shadow:0 18px 45px #0008}
+.hero:after{background:linear-gradient(90deg,#09070df2 0%,#09070d8a 48%,transparent 100%),linear-gradient(0deg,#09070d88,transparent 65%)}
+.heroText{left:21px;bottom:20px;max-width:78%}
+.eyebrow{font-size:10px;letter-spacing:2.2px}
+.hero h1{font-size:32px;letter-spacing:-1px;margin:8px 0}
+.sub{color:#c3bdca;font-size:12px}
+.primary{background:#ff315d;color:#fff;padding:12px 19px;box-shadow:0 7px 22px #ff315d33}
+.secondary{background:#ffffff0d;border-color:#ffffff30;padding:10px 15px}
+.heroControls{margin-top:13px}
+.heroControls button{width:29px;height:29px}
+.sectionhead{margin-top:28px}
+.sectionhead h2{margin:0 0 14px;font-size:16px;letter-spacing:.7px}
+.sectionhead button{font-size:11px;color:#ff7895}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.artist{background:#111116;border:1px solid #28242e;border-radius:18px;box-shadow:0 8px 24px #0003}
+.artist img,.artist .cover{height:176px}
+.artist img{object-position:center 30%}
+.artist .cover{background:linear-gradient(145deg,#3b1930,#17131f 65%,#30204a);font-size:38px}
+.artist .meta{padding:12px 12px 14px}
+.artist strong{font-size:14px;letter-spacing:-.2px}
+.artist small{display:block;margin-top:4px;font-size:10px}
+.rowcards{gap:12px}
+.tile{flex-basis:145px;background:#111116;border-color:#292430;border-radius:17px}
+.cover{background:linear-gradient(145deg,#492038,#17131f 65%,#30204a)}
+.searchbox{background:#131219;border:1px solid #39313f;border-radius:16px;padding:14px}
+.searchbox input{font-size:14px}
+.page>h2:first-child{font-size:25px;margin-top:14px}
+.song{background:#121117;border:1px solid #24202b;border-radius:15px;padding:11px}
+.songart{width:50px;height:50px;flex-shrink:0}
+.songinfo b{font-size:13px}
+.songinfo small{font-size:10px}
+.profile{background:transparent;border:0;padding:0;margin-top:16px}
+.profile>img,.profile>.cover{width:100%;height:265px;max-height:265px;object-fit:cover;border-radius:22px}
+.profile>.cover{display:grid;place-items:center;background:linear-gradient(145deg,#492038,#17131f 65%,#30204a);font-size:58px}
+.profile h2{font-size:27px;margin:16px 0 5px}
+.profile .pill{margin-top:16px}
+.profile h2:not(:first-child){padding-top:7px;border-top:1px solid #29232e}
+.album-grid{gap:12px}
+.album-card{background:#121117;border-color:#292430;border-radius:16px;padding-bottom:5px}
+.album-card img{aspect-ratio:1}
+.bottom{width:min(560px,100%);background:#100e14f5;border-top:1px solid #302936;padding:8px 15px calc(10px + env(safe-area-inset-bottom))}
+.now{border:0;padding:5px 3px 9px}
+.nav{border-top:1px solid #28232e;padding-top:9px}
+.navbtn{font-size:9px;gap:4px}
+.navbtn span{font-size:20px}
+.navbtn.active{color:#ff456e}
+.player-progress{margin-bottom:8px}
+.note{font-size:11px;color:#aaa2b0}
+.track-form{background:#121117;border-color:#302936;border-radius:17px}
+@media(min-width:420px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.artist img,.artist .cover{height:155px}}
+@media(max-width:370px){.app{padding-left:13px;padding-right:13px}.hero{height:225px}.artist img,.artist .cover{height:145px}}
+
 </style></head>
 <body><main class="app">
-<header><div class="logo">UN<span>RELEASED</span></div><button class="iconbtn" onclick="go('search')" aria-label="Iskanje">⌕</button></header>
+<header><div class="logo">UN<span>IZDANO</span></div><button class="iconbtn" onclick="go('search')" aria-label="Iskanje">⌕</button></header>
 <section id="home" class="page active">
-<div class="hero" id="featuredHero"><div class="heroText"><h1 id="featuredName">XXXTentacion</h1><div class="sub" id="featuredSub">Discover artist</div><div class="actions"><button class="primary" id="featuredExplore" onclick="openArtist('XXXTentacion')">▶ &nbsp; Explore</button><button class="secondary" id="featuredLike" onclick="toggleLike('XXXTentacion')">♡</button></div><div class="heroControls"><button onclick="changeFeatured(-1)" aria-label="Previous artist">‹</button><span id="featuredCount">01 / 15</span><button onclick="changeFeatured(1)" aria-label="Next artist">›</button></div></div></div>
-<div class="sectionhead"><h2>ARTIST PROFILES</h2><button onclick="go('leaks')">See all ›</button></div>
+<div class="hero" id="featuredHero"><div class="heroText"><h1 id="featuredName">XXXTentacion</h1><div class="sub" id="featuredSub">Odkrij izvajalca</div><div class="actions"><button class="primary" id="featuredODPRI" onclick="openArtist('XXXTentacion')">▶ &nbsp; ODPRI</button><button class="secondary" id="featuredLike" onclick="toggleLike('XXXTentacion')">♡</button></div><div class="heroControls"><button onclick="changeFeatured(-1)" aria-label="Previous artist">‹</button><span id="featuredCount">01 / 15</span><button onclick="changeFeatured(1)" aria-label="Next artist">›</button></div></div></div>
+<div class="sectionhead"><h2>IZVAJALCI</h2><button onclick="go('leaks')">Vsi izvajalci ›</button></div>
 <div class="cards" id="homeArtists"></div>
-<div class="sectionhead"><h2>UNRELEASED TRACKS</h2><button onclick="go('leaks')">Open archive ›</button></div>
+<div class="sectionhead"><h2>NEIZDANE SKLADBE</h2><button onclick="go('leaks')">Odpri arhiv ›</button></div>
 <div id="homeTrackArchive" class="list"></div><div class="rowcards" hidden><div class="tile" role="button" tabindex="0" onclick="openArtist('XXXTentacion')" onkeydown="tileKey(event,'XXXTentacion')"><div class="cover">17</div><div><b>Rare collection</b><small>XXXTentacion</small></div></div><div class="tile" role="button" tabindex="0" onclick="openArtist('Juice WRLD')" onkeydown="tileKey(event,'Juice WRLD')"><div class="cover">JW</div><div><b>Archive picks</b><small>Juice WRLD</small></div></div><div class="tile" role="button" tabindex="0" onclick="openArtist('Frank Ocean')" onkeydown="tileKey(event,'Frank Ocean')"><div class="cover">BO</div><div><b>Studio cuts</b><small>Frank Ocean</small></div></div><div class="tile" role="button" tabindex="0" onclick="openArtist('NBA YoungBoy')" onkeydown="tileKey(event,'NBA YoungBoy')"><div class="cover">NBA</div><div><b>Deep cuts</b><small>NBA YoungBoy</small></div></div></div>
 </section>
-<section id="search" class="page"><h2>Search</h2><div class="searchbox">⌕ <input id="q" type="search" autocomplete="off" placeholder="Search artists..." oninput="renderSearch()"><button class="clearsearch" id="clearSearch" onclick="clearSearch()" aria-label="Clear search">×</button></div><div id="searchCount" class="resultcount" aria-live="polite"></div><div id="searchResults" class="list"></div></section>
-<section id="leaks" class="page"><div class="pill">UNRELEASED ARCHIVE</div><h2>Unreleased-first artist catalogue</h2><div class="cards" id="allArtists"></div><h2>Artist-approved unreleased tracks</h2><div id="archiveTracks" class="list"></div><p class="note">Dodaj samo povezave do posnetkov, ki jih imaš pravico deliti, ali do gradiva, ki ga je izvajalec odobril. Povezave se shranijo v tej napravi.</p></section>
-<section id="library" class="page"><h2>Your Library</h2><div class="sectionhead"><span class="sub">Saved artists & favourites</span></div><div id="libraryItems" class="list"></div></section>
-<section id="liked" class="page"><h2>Liked</h2><div id="likedItems" class="list"></div></section>
-<section id="artistPage" class="page"><button class="secondary" onclick="go(previousPage==='artistPage'?'home':previousPage)">‹ Back</button><div id="artistProfile" class="profile show"></div></section>
+<section id="search" class="page"><h2>Iskanje</h2><div class="searchbox">⌕ <input id="q" type="search" autocomplete="off" placeholder="Iskanje artists..." oninput="renderIskanje()"><button class="clearsearch" id="clearIskanje" onclick="clearIskanje()" aria-label="Clear search">×</button></div><div id="searchCount" class="resultcount" aria-live="polite"></div><div id="searchResults" class="list"></div></section>
+<section id="leaks" class="page"><div class="pill">ARHIV NEIZDANIH</div><h2>Neizdano-first artist catalogue</h2><div class="cards" id="allArtists"></div><h2>Odobrene neizdane skladbe</h2><div id="archiveTracks" class="list"></div><p class="note">Dodaj samo povezave do posnetkov, ki jih imaš pravico deliti, ali do gradiva, ki ga je izvajalec odobril. Povezave se shranijo v tej napravi.</p></section>
+<section id="library" class="page"><h2>Tvoja knjižnica</h2><div class="sectionhead"><span class="sub">Shranjeni izvajalci in priljubljeni</span></div><div id="libraryItems" class="list"></div></section>
+<section id="liked" class="page"><h2>Priljubljeno</h2><div id="likedItems" class="list"></div></section>
+<section id="artistPage" class="page"><button class="secondary" onclick="go(previousPage==='artistPage'?'home':previousPage)">‹ Nazaj</button><div id="artistProfile" class="profile show"></div></section>
 </main>
-<div class="bottom"><div class="player-progress" id="playerProgress" onclick="seekTrack(event)"><span id="playerProgressFill"></span></div><div class="player-time"><span id="currentTime">0:00</span><span id="totalTime">0:30</span></div><div class="now"><div class="nowart" id="nowArt">♫</div><div class="nowinfo"><b id="trackTitle">Choose a track</b><small id="trackArtist">Search music and play previews</small><div class="player-status" id="playerStatus">Ready</div></div><div class="player-controls"><button onclick="previousTrack()" aria-label="Previous">|‹</button><button class="mainplay" onclick="togglePlayback()" id="playIcon" aria-label="Play or pause">▶</button><button onclick="nextTrack()" aria-label="Next">›|</button></div></div><nav class="nav><button class="navbtn active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button><button class="navbtn" data-page="search" onclick="go('search')"><span>⌕</span>Search</button><button class="navbtn" data-page="leaks" onclick="go('leaks')"><span>◈</span>Unreleased</button><button class="navbtn" data-page="library" onclick="go('library')"><span>▤</span>Library</button><button class="navbtn" data-page="liked" onclick="go('liked')"><span>♡</span>Liked</button></nav></div><audio id="audioPlayer" preload="none"></audio>
+<div class="bottom"><div class="player-progress" id="playerProgress" onclick="seekTrack(event)"><span id="playerProgressFill"></span></div><div class="player-time"><span id="currentTime">0:00</span><span id="totalTime">0:30</span></div><div class="now"><div class="nowart" id="nowArt">♫</div><div class="nowinfo"><b id="trackTitle">Izberi skladbo</b><small id="trackArtist">Iskanje music and play previews</small><div class="player-status" id="playerStatus">Pripravljeno</div></div><div class="player-controls"><button onclick="previousTrack()" aria-label="Previous">|‹</button><button class="mainplay" onclick="togglePlayback()" id="playIcon" aria-label="Play or pause">▶</button><button onclick="nextTrack()" aria-label="Next">›|</button></div></div><nav class="nav><button class="navbtn active" data-page="home" onclick="go('home')"><span>⌂</span>Domov</button><button class="navbtn" data-page="search" onclick="go('search')"><span>⌕</span>Iskanje</button><button class="navbtn" data-page="leaks" onclick="go('leaks')"><span>◈</span>Neizdano</button><button class="navbtn" data-page="library" onclick="go('library')"><span>▤</span>Knjižnica</button><button class="navbtn" data-page="liked" onclick="go('liked')"><span>♡</span>Priljubljeno</button></nav></div><audio id="audioPlayer" preload="none"></audio>
 <script>
 const artists=[
-{name:"XXXTentacion",key:"xxxtentacion",desc:"Artist collection"},
-{name:"Juice WRLD",key:"juicewrld",desc:"Artist collection"},
-{name:"Frank Ocean",key:"frankocean",desc:"Artist collection"},
-{name:"NBA YoungBoy",key:"nbayoungboy",desc:"Artist collection"},
-{name:"Playboi Carti",key:null,desc:"Artist collection"},
-{name:"Travis Scott",key:null,desc:"Artist collection"},
-{name:"Lil Uzi Vert",key:null,desc:"Artist collection"},
-{name:"Future",key:null,desc:"Artist collection"},
-{name:"Drake",key:null,desc:"Artist collection"},
-{name:"Young Thug",key:null,desc:"Artist collection"},
-{name:"Ken Carson",key:null,desc:"Artist collection"},
-{name:"Destroy Lonely",key:null,desc:"Artist collection"},
-{name:"Yeat",key:null,desc:"Artist collection"},
-{name:"Lil Peep",key:null,desc:"Artist collection"},
-{name:"Trippie Redd",key:null,desc:"Artist collection"},
-{name:"Pop Smoke",key:null,desc:"Brooklyn drill · Artist collection"},
-{name:"Lil Durk",key:null,desc:"Chicago rap · Artist collection"},
-{name:"Polo G",key:null,desc:"Melodic rap · Artist collection"},
-{name:"Chief Keef",key:null,desc:"Drill pioneer · Artist collection"},
-{name:"Kendrick Lamar",key:null,desc:"Hip-hop · Artist collection"},
-{name:"21 Savage",key:null,desc:"Hip-hop · Artist collection"},
-{name:"A$AP Rocky",key:null,desc:"Hip-hop · Artist collection"},
-{name:"Roddy Ricch",key:null,desc:"Melodic rap · Artist collection"},
-{name:"Lil Baby",key:null,desc:"Atlanta rap · Artist collection"},
-{name:"The Weeknd",key:null,desc:"R&B · Artist collection"},
-{name:"Ski Mask The Slump God",key:null,desc:"Hip-hop · Artist collection"},
-{name:"Rod Wave",key:null,desc:"Soul-trap · Artist collection"},
-{name:"Eminem",key:null,desc:"Hip-hop · Artist collection"},
-{name:"Tyler, The Creator",key:null,desc:"Alternative hip-hop · Artist collection"}
+{name:"XXXTentacion",key:"xxxtentacion",desc:"Zbirka izvajalca"},
+{name:"Juice WRLD",key:"juicewrld",desc:"Zbirka izvajalca"},
+{name:"Frank Ocean",key:"frankocean",desc:"Zbirka izvajalca"},
+{name:"NBA YoungBoy",key:"nbayoungboy",desc:"Zbirka izvajalca"},
+{name:"Playboi Carti",key:null,desc:"Zbirka izvajalca"},
+{name:"Travis Scott",key:null,desc:"Zbirka izvajalca"},
+{name:"Lil Uzi Vert",key:null,desc:"Zbirka izvajalca"},
+{name:"Future",key:null,desc:"Zbirka izvajalca"},
+{name:"Drake",key:null,desc:"Zbirka izvajalca"},
+{name:"Young Thug",key:null,desc:"Zbirka izvajalca"},
+{name:"Ken Carson",key:null,desc:"Zbirka izvajalca"},
+{name:"Destroy Lonely",key:null,desc:"Zbirka izvajalca"},
+{name:"Yeat",key:null,desc:"Zbirka izvajalca"},
+{name:"Lil Peep",key:null,desc:"Zbirka izvajalca"},
+{name:"Trippie Redd",key:null,desc:"Zbirka izvajalca"},
+{name:"Pop Smoke",key:null,desc:"Brooklyn drill · Zbirka izvajalca"},
+{name:"Lil Durk",key:null,desc:"Chicago rap · Zbirka izvajalca"},
+{name:"Polo G",key:null,desc:"Melodic rap · Zbirka izvajalca"},
+{name:"Chief Keef",key:null,desc:"Drill pioneer · Zbirka izvajalca"},
+{name:"Kendrick Lamar",key:null,desc:"Hip-hop · Zbirka izvajalca"},
+{name:"21 Savage",key:null,desc:"Hip-hop · Zbirka izvajalca"},
+{name:"A$AP Rocky",key:null,desc:"Hip-hop · Zbirka izvajalca"},
+{name:"Roddy Ricch",key:null,desc:"Melodic rap · Zbirka izvajalca"},
+{name:"Lil Baby",key:null,desc:"Atlanta rap · Zbirka izvajalca"},
+{name:"The Weeknd",key:null,desc:"R&B · Zbirka izvajalca"},
+{name:"Ski Mask The Slump God",key:null,desc:"Hip-hop · Zbirka izvajalca"},
+{name:"Rod Wave",key:null,desc:"Soul-trap · Zbirka izvajalca"},
+{name:"Eminem",key:null,desc:"Hip-hop · Zbirka izvajalca"},
+{name:"Tyler, The Creator",key:null,desc:"Alternative hip-hop · Zbirka izvajalca"}
 ,
-{name:"Lil Wayne",key:null,desc:"Hip-hop · Artist collection"},
-{name:"J. Cole",key:null,desc:"Hip-hop · Artist collection"},
-{name:"G Herbo",key:null,desc:"Chicago rap · Artist collection"},
-{name:"Lil Yachty",key:null,desc:"Hip-hop · Artist collection"},
-{name:"Offset",key:null,desc:"Atlanta rap · Artist collection"},
-{name:"Quavo",key:null,desc:"Atlanta rap · Artist collection"},
-{name:"Migos",key:null,desc:"Atlanta rap · Artist collection"},
-{name:"Kodak Black",key:null,desc:"Florida rap · Artist collection"},
-{name:"NLE Choppa",key:null,desc:"Memphis rap · Artist collection"},
-{name:"Moneybagg Yo",key:null,desc:"Memphis rap · Artist collection"},
-{name:"Key Glock",key:null,desc:"Memphis rap · Artist collection"},
-{name:"YoungBoy Never Broke Again",key:null,desc:"Southern rap · Artist collection"},
-{name:"Quando Rondo",key:null,desc:"Southern rap · Artist collection"},
-{name:"SoFaygo",key:null,desc:"Melodic rap · Artist collection"},
-{name:"Baby Keem",key:null,desc:"Hip-hop · Artist collection"},
-{name:"Denzel Curry",key:null,desc:"Hip-hop · Artist collection"},
-{name:"JID",key:null,desc:"Hip-hop · Artist collection"},
-{name:"A Boogie wit da Hoodie",key:null,desc:"Melodic rap · Artist collection"},
-{name:"Fivio Foreign",key:null,desc:"Brooklyn drill · Artist collection"},
-{name:"Sheff G",key:null,desc:"Brooklyn drill · Artist collection"},
-{name:"Sleepy Hallow",key:null,desc:"Brooklyn drill · Artist collection"},
-{name:"Ice Spice",key:null,desc:"Rap · Artist collection"},
-{name:"Central Cee",key:null,desc:"UK rap · Artist collection"},
-{name:"Lil Tjay",key:null,desc:"Melodic rap · Artist collection"},
-{name:"NAV",key:null,desc:"Melodic trap · Artist collection"},
-{name:"PARTYNEXTDOOR",key:null,desc:"R&B · Artist collection"},
-{name:"Brent Faiyaz",key:null,desc:"R&B · Artist collection"},
-{name:"SZA",key:null,desc:"R&B · Artist collection"},
-{name:"Ty Dolla $ign",key:null,desc:"R&B · Artist collection"},
-{name:"Kid Cudi",key:null,desc:"Alternative hip-hop · Artist collection"},
-{name:"Mac Miller",key:null,desc:"Hip-hop · Artist collection"},
-{name:"Logic",key:null,desc:"Hip-hop · Artist collection"},
-{name:"ASAP Ferg",key:null,desc:"Hip-hop · Artist collection"},
-{name:"Joey Bada$$",key:null,desc:"Hip-hop · Artist collection"},
-{name:"Sheck Wes",key:null,desc:"Hip-hop · Artist collection"},
-{name:"Cochise",key:null,desc:"Rap · Artist collection"},
-{name:"BabyTron",key:null,desc:"Rap · Artist collection"},
-{name:"Lucki",key:null,desc:"Alternative rap · Artist collection"}
+{name:"Lil Wayne",key:null,desc:"Hip-hop · Zbirka izvajalca"},
+{name:"J. Cole",key:null,desc:"Hip-hop · Zbirka izvajalca"},
+{name:"G Herbo",key:null,desc:"Chicago rap · Zbirka izvajalca"},
+{name:"Lil Yachty",key:null,desc:"Hip-hop · Zbirka izvajalca"},
+{name:"Offset",key:null,desc:"Atlanta rap · Zbirka izvajalca"},
+{name:"Quavo",key:null,desc:"Atlanta rap · Zbirka izvajalca"},
+{name:"Migos",key:null,desc:"Atlanta rap · Zbirka izvajalca"},
+{name:"Kodak Black",key:null,desc:"Florida rap · Zbirka izvajalca"},
+{name:"NLE Choppa",key:null,desc:"Memphis rap · Zbirka izvajalca"},
+{name:"Moneybagg Yo",key:null,desc:"Memphis rap · Zbirka izvajalca"},
+{name:"Key Glock",key:null,desc:"Memphis rap · Zbirka izvajalca"},
+{name:"YoungBoy Never Broke Again",key:null,desc:"Southern rap · Zbirka izvajalca"},
+{name:"Quando Rondo",key:null,desc:"Southern rap · Zbirka izvajalca"},
+{name:"SoFaygo",key:null,desc:"Melodic rap · Zbirka izvajalca"},
+{name:"Baby Keem",key:null,desc:"Hip-hop · Zbirka izvajalca"},
+{name:"Denzel Curry",key:null,desc:"Hip-hop · Zbirka izvajalca"},
+{name:"JID",key:null,desc:"Hip-hop · Zbirka izvajalca"},
+{name:"A Boogie wit da Hoodie",key:null,desc:"Melodic rap · Zbirka izvajalca"},
+{name:"Fivio Foreign",key:null,desc:"Brooklyn drill · Zbirka izvajalca"},
+{name:"Sheff G",key:null,desc:"Brooklyn drill · Zbirka izvajalca"},
+{name:"Sleepy Hallow",key:null,desc:"Brooklyn drill · Zbirka izvajalca"},
+{name:"Ice Spice",key:null,desc:"Rap · Zbirka izvajalca"},
+{name:"Central Cee",key:null,desc:"UK rap · Zbirka izvajalca"},
+{name:"Lil Tjay",key:null,desc:"Melodic rap · Zbirka izvajalca"},
+{name:"NAV",key:null,desc:"Melodic trap · Zbirka izvajalca"},
+{name:"PARTYNEXTDOOR",key:null,desc:"R&B · Zbirka izvajalca"},
+{name:"Brent Faiyaz",key:null,desc:"R&B · Zbirka izvajalca"},
+{name:"SZA",key:null,desc:"R&B · Zbirka izvajalca"},
+{name:"Ty Dolla $ign",key:null,desc:"R&B · Zbirka izvajalca"},
+{name:"Kid Cudi",key:null,desc:"Alternative hip-hop · Zbirka izvajalca"},
+{name:"Mac Miller",key:null,desc:"Hip-hop · Zbirka izvajalca"},
+{name:"Logic",key:null,desc:"Hip-hop · Zbirka izvajalca"},
+{name:"ASAP Ferg",key:null,desc:"Hip-hop · Zbirka izvajalca"},
+{name:"Joey Bada$$",key:null,desc:"Hip-hop · Zbirka izvajalca"},
+{name:"Sheck Wes",key:null,desc:"Hip-hop · Zbirka izvajalca"},
+{name:"Cochise",key:null,desc:"Rap · Zbirka izvajalca"},
+{name:"BabyTron",key:null,desc:"Rap · Zbirka izvajalca"},
+{name:"Lucki",key:null,desc:"Alternative rap · Zbirka izvajalca"}
 ];
 // User-added artist requests are stored locally on this device.
 try{const extra=JSON.parse(localStorage.getItem('unreleased-custom-artists')||'[]');if(Array.isArray(extra))for(const n of extra){if(typeof n==='string'&&n.trim()&&!artists.some(a=>a.name.toLowerCase()===n.trim().toLowerCase()))artists.push({name:n.trim(),key:null,desc:'Community artist request · Profile awaiting verified data'})}}catch(e){}
@@ -146,7 +208,7 @@ const officialTracks={
 "Lil Baby":["Drip Too Hard","Freestyle","The Bigger Picture"],"The Weeknd":["Blinding Lights","The Hills","Starboy"],"Ski Mask The Slump God":["Faucet Failure","Nuketown","Catch Me Outside"],"Rod Wave":["Heart On Ice","Rags2Riches","Tombstone"],"Eminem":["Lose Yourself","Without Me","The Real Slim Shady"],"Tyler, The Creator":["EARFQUAKE","See You Again","NEW MAGIC WAND"],
 "Lil Wayne":["A Milli","6 Foot 7 Foot","Mona Lisa"],"J. Cole":["No Role Modelz","Middle Child","Work Out"],"Lil Yachty":["Poland","One Night","drive ME crazy!"],"Offset":["Ric Flair Drip","Clout","Bad and Boujee"],"Quavo":["WORKIN ME","Hotel Lobby","Lamb Talk"],"Migos":["Bad and Boujee","T-Shirt","Walk It Talk It"],"Kodak Black":["Tunnel Vision","ZEZE","Super Gremlin"],
 "NLE Choppa":["Shotta Flow","Camelot","Walk Em Down"],"Moneybagg Yo":["Said Sum","Wockesha","Time Today"],"Key Glock":["Ambition For Cash","Russian Cream","Let's Go"],"YoungBoy Never Broke Again":["No Smoke","Outside Today","Nevada"],"Quando Rondo":["I Remember","ABG","Imperfect Flower"],"SoFaygo":["Knock Knock","Off The Map","Everyday"],"Baby Keem":["family ties","ORANGE SODA","HONEST"],
-"Denzel Curry":["ULT","CLOUT COBAIN","Walkin"],"JID":["Surround Sound","151 Rum","Dance Now"],"A Boogie wit da Hoodie":["Drowning","Look Back At It","Swervin"],"Fivio Foreign":["Big Drip","City of Gods","What's My Name"],"Sheff G":["No Suburban","We Getting Money","Tip Toe"],"Sleepy Hallow":["Deep End Freestyle","2055","2 Sauce"],"Ice Spice":["Munch (Feelin' U)","Princess Diana","Deli"],
+"Denzel Curry":["ULT","CLOUT COBAIN","Walkin"],"JID":["Surround Sound","151 Rum","Dance Now"],"A Boogie wit da Hoodie":["Drowning","Look Nazaj At It","Swervin"],"Fivio Foreign":["Big Drip","City of Gods","What's My Name"],"Sheff G":["No Suburban","We Getting Money","Tip Toe"],"Sleepy Hallow":["Deep End Freestyle","2055","2 Sauce"],"Ice Spice":["Munch (Feelin' U)","Princess Diana","Deli"],
 "Central Cee":["Doja","Sprinter","Let Go"],"Lil Tjay":["F.N","Calling My Phone","Brothers"],"NAV":["Myself","Turks","Some Way"],"PARTYNEXTDOOR":["Come and See Me","Recognize","Break from Toronto"],"Brent Faiyaz":["Clouded","Dead Man Walking","ALL MINE"],"SZA":["Snooze","Kill Bill","Good Days"],"Ty Dolla $ign":["Or Nah","Paranoid","Blasé"],"Kid Cudi":["Day 'N' Nite","Pursuit of Happiness","Mr. Rager"],
 "Mac Miller":["Self Care","Dang!","Good News"],"Logic":["1-800-273-8255","Homicide","44 More"],"ASAP Ferg":["Plain Jane","Work","Shabba"],"Joey Bada$":["Waves","TEMPTATION","Devastated"],"Sheck Wes":["Mo Bamba","Live SheckWes","Chippi Chippi"],"Cochise":["Hatchback","Tell Em","POCKET ROCKET"],"BabyTron":["Emperor of the Universe","Jesus Shuttlesworth","100 Bars"],"Lucki":["More Than Ever","Sunset","New Drank"]
 };
@@ -168,15 +230,15 @@ function setFeatured(){
  hero.style.backgroundPosition='center,center,center 34%';
  hero.style.backgroundSize='cover';
  document.getElementById('featuredName').textContent=a.name;
- document.getElementById('featuredSub').textContent='Discover artist';
- document.getElementById('featuredExplore').onclick=()=>openArtist(a.name);
+ document.getElementById('featuredSub').textContent='Odkrij izvajalca';
+ document.getElementById('featuredODPRI').onclick=()=>openArtist(a.name);
  document.getElementById('featuredLike').textContent=liked.has(a.name)?'♥':'♡';
  document.getElementById('featuredLike').onclick=()=>{toggleLike(a.name);setFeatured()};
  document.getElementById('featuredCount').textContent=String(featuredIndex+1).padStart(2,'0')+' / '+String(artists.length).padStart(2,'0');
 }
 function changeFeatured(step){featuredIndex=(featuredIndex+step+artists.length)%artists.length;setFeatured()}
 function startFeaturedRotation(){if(featuredTimer){clearInterval(featuredTimer);featuredTimer=null}}
-function render(){const mixed=[...artists].sort(()=>Math.random()-.5);document.getElementById('homeArtists').innerHTML=mixed.slice(0,6).map(card).join('');document.getElementById('allArtists').innerHTML=artists.map(card).join('');renderLibrary();renderArchiveTracks();setFeatured();startFeaturedRotation()}
+function render(){document.getElementById('homeArtists').innerHTML=artists.slice(0,6).map(card).join('');document.getElementById('allArtists').innerHTML=artists.map(card).join('');renderKnjižnica();renderArchiveTracks();setFeatured();startFeaturedRotation()}
 let previousPage='home';
 function go(id){
  const target=document.getElementById(id);if(!target)return;
@@ -184,17 +246,17 @@ function go(id){
  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
  target.classList.add('active');
  document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
- if(id==='library')renderLibrary();if(id==='liked')renderLiked();
+ if(id==='library')renderKnjižnica();if(id==='liked')renderPriljubljeno();
  if(id==='search')setTimeout(()=>document.getElementById('q').focus(),80);
  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 function tileKey(e,name){if(e.key==='Enter'||e.key===' '){e.preventDefault();openArtist(name)}}
-function clearSearch(){const q=document.getElementById('q');q.value='';renderSearch();q.focus()}
+function clearIskanje(){const q=document.getElementById('q');q.value='';renderIskanje();q.focus()}
 function openArtist(name){
  let a=artists.find(x=>x.name.toLowerCase()===String(name).toLowerCase());
  if(!a){a={name:String(name).trim(),key:null,desc:'Community artist request · Profile awaiting verified data'};if(!a.name)return;artists.push(a);try{const custom=artists.filter(x=>x.desc.startsWith('Community artist request')).map(x=>x.name);localStorage.setItem('unreleased-custom-artists',JSON.stringify(custom))}catch(e){}}
- const n=enc(a.name);
- document.getElementById('artistProfile').innerHTML=img(a)+'<div class="pill">ARTIST COLLECTION</div><h2>'+esc(a.name)+'</h2><p class="sub">'+esc(a.desc)+' · Artist archive</p><div class="actions"><button class="primary" onclick="saveArtist(decodeURIComponent(\''+n+'\'))">'+(saved.has(a.name)?'✓ Saved to library':'＋ Add to library')+'</button><button class="secondary" onclick="toggleLike(decodeURIComponent(\''+n+'\'));openArtist(decodeURIComponent(\''+n+'\'))">'+(liked.has(a.name)?'♥ Liked':'♡ Like')+'</button></div><h2>RELEASED</h2><div id="officialTrackList" class="list"></div><p class="note">Uradni katalog: predogledi so lahko omejeni na 30 sekund. Celotne skladbe so na voljo prek uradnega ponudnika, če imaš dostop.</p><h2>UNRELEASED</h2><div id="artistTrackList" class="list"></div><div class="track-form"><label for="trackFileInput">DODAJ SVOJ UNRELEASED POSNETEK</label><input id="trackFileInput" type="file" accept="audio/*" onchange="addLocalAudio(event,decodeURIComponent(\''+n+'\'))"><p class="note">Izberi dovoljeno zvočno datoteko neposredno iz telefona — brez zunanjih povezav.</p></div><h2>ALBUMS</h2><div id="artistAlbums" class="album-grid"></div>';
+ const n=enc(a.name);ensureArtistPhoto(a);
+ document.getElementById('artistProfile').innerHTML=img(a)+'<div class="pill">ARTIST COLLECTION</div><h2>'+esc(a.name)+'</h2><p class="sub">'+esc(a.desc)+' · Artist archive</p><div class="actions"><button class="primary" onclick="saveArtist(decodeURIComponent(\''+n+'\'))">'+(saved.has(a.name)?'✓ Saved to library':'＋ Add to library')+'</button><button class="secondary" onclick="toggleLike(decodeURIComponent(\''+n+'\'));openArtist(decodeURIComponent(\''+n+'\'))">'+(liked.has(a.name)?'♥ Priljubljeno':'♡ Like')+'</button></div><h2>IZDANO</h2><div id="officialTrackList" class="list"></div><p class="note">Uradni katalog: predogledi so lahko omejeni na 30 sekund. Celotne skladbe so na voljo prek uradnega ponudnika, če imaš dostop.</p><h2>UNIZDANO</h2><div id="artistTrackList" class="list"></div><div class="track-form"><label for="trackFileInput">DODAJ SVOJ UNIZDANO POSNETEK</label><input id="trackFileInput" type="file" accept="audio/*" onchange="addLocalAudio(event,decodeURIComponent(\''+n+'\'))"><p class="note">Izberi dovoljeno zvočno datoteko neposredno iz telefona — brez zunanjih povezav.</p></div><h2>ALBUMI</h2><div id="artistAlbums" class="album-grid"></div>';
  renderArtistTracks(a.name);
  renderOfficialTracks(a.name);
  go('artistPage');
@@ -212,39 +274,40 @@ async function renderOfficialTracks(name){
  }catch(e){el.innerHTML='<p class="note">Glasbenega kataloga trenutno ni mogoče naložiti. Preveri internetno povezavo.</p>'}
 }
 async function loadAlbum(id){const el=document.getElementById('officialTrackList');if(!el)return;el.innerHTML='<p class="note">Nalagam album…</p>';try{const r=await fetch('https://itunes.apple.com/lookup?id='+id+'&entity=song'),d=await r.json(),rows=(d.results||[]).filter(x=>x.kind==='song');currentQueue=rows.map(t=>({title:t.trackName,artist:t.artistName,album:t.collectionName||'',art:(t.artworkUrl100||'').replace('100x100','600x600'),src:t.previewUrl||'',full:t.trackViewUrl||'',duration:t.trackTimeMillis||30000}));el.innerHTML=currentQueue.map((t,i)=>'<div class="song"><div class="songart">♫</div><div class="songinfo"><b>'+esc(t.title)+'</b><small>'+esc(t.album)+'</small></div>'+(t.src?'<button class="playbtn" onclick="playQueueTrack('+i+')">▶</button>':'<a class="secondary" href="'+esc(t.full||'#')+'" target="_blank" rel="noopener">Odpri</a>')+'</div>').join('')}catch(e){el.innerHTML='<p class="note">Albuma trenutno ni mogoče naložiti.</p>'}}
-function renderSearch(){
+function renderIskanje(){
  const q=document.getElementById('q').value.trim().toLocaleLowerCase();
  const found=artists.filter(a=>(a.name+' '+a.desc).toLocaleLowerCase().includes(q));
  const exact=artists.some(a=>a.name.toLocaleLowerCase()===q);
- document.getElementById('searchCount').textContent=q?`${found.length} ${found.length===1?'artist':'artists'} found`:'Search the artist catalogue';
+ document.getElementById('searchCount').textContent=q?`${found.length} ${found.length===1?'artist':'artists'} found`:'Iskanje the artist catalogue';
  const results=found.map(a=>`<div class="song" role="button" tabindex="0" aria-label="Open ${esc(a.name)} profile" onclick="openArtist(decodeURIComponent('${enc(a.name)}'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openArtist(decodeURIComponent('${enc(a.name)}'))}">${a.photoUrl||(a.key&&photos[a.key])?img(a):'<div class="songart">♫</div>'}<div class="songinfo"><b>${esc(a.name)}</b><small>${esc(a.desc)}</small></div><span>›</span></div>`).join('');
- document.getElementById('searchResults').innerHTML=q?(results||'<p class="note">No artist found in the catalogue.</p>')+(exact?'':'<button class="secondary search-add" onclick="addArtistFromSearch()">＋ Create profile for “'+esc(document.getElementById('q').value.trim())+'”</button>'):'<p class="note">Try Pop Smoke, Juice WRLD, XXXTentacion or another artist.</p>';
+ document.getElementById('searchResults').innerHTML=q?(results||'<p class="note">No artist found in the catalogue.</p>')+(exact?'':'<button class="secondary search-add" onclick="addArtistFromIskanje()">＋ Create profile for “'+esc(document.getElementById('q').value.trim())+'”</button>'):'<p class="note">Try Pop Smoke, Juice WRLD, XXXTentacion or another artist.</p>';
 }
-function addArtistFromSearch(){const name=document.getElementById('q').value.trim();if(!name)return;openArtist(name);render();renderSearch();}
+function addArtistFromIskanje(){const name=document.getElementById('q').value.trim();if(!name)return;openArtist(name);render();renderIskanje();}
 function persistSet(key,set){try{localStorage.setItem(key,JSON.stringify([...set]))}catch(e){}}
-function saveArtist(n){saved.has(n)?saved.delete(n):saved.add(n);persistSet('unreleased-saved',saved);openArtist(n);renderLibrary()}
-function toggleLike(n){liked.has(n)?liked.delete(n):liked.add(n);persistSet('unreleased-liked',liked);renderLiked();if(document.getElementById('artistPage').classList.contains('active'))openArtist(n)}
+function saveArtist(n){saved.has(n)?saved.delete(n):saved.add(n);persistSet('unreleased-saved',saved);openArtist(n);renderKnjižnica()}
+function toggleLike(n){liked.has(n)?liked.delete(n):liked.add(n);persistSet('unreleased-liked',liked);renderPriljubljeno();if(document.getElementById('artistPage').classList.contains('active'))openArtist(n)}
 function loadTracks(){try{const v=JSON.parse(localStorage.getItem('unreleased-track-links')||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
 function renderTrackRow(t){const i=loadTracks().findIndex(x=>x.url===t.url&&x.title===t.title&&x.artist===t.artist);return '<div class="song"><div class="songart">♫</div><div class="songinfo"><b>'+esc(t.title)+'</b><small>'+esc(t.artist)+' · Dovoljena zvočna datoteka</small></div><button class="playbtn" onclick="playSavedTrack('+i+')">▶</button></div>'}
 let localAudioFiles=[];
-function addLocalAudio(event,name){const files=Array.from(event.target.files||[]);files.forEach(file=>{if(!file.type.startsWith('audio/'))return;localAudioFiles.push({title:file.name.replace(/\\.[^.]+$/,''),artist:name,album:'Unreleased · local audio',art:'',src:URL.createObjectURL(file)});});currentQueue=localAudioFiles.slice();if(currentQueue.length)playQueueTrack(currentQueue.length-1);event.target.value=''}
+function addLocalAudio(event,name){const files=Array.from(event.target.files||[]);files.forEach(file=>{if(!file.type.startsWith('audio/'))return;localAudioFiles.push({title:file.name.replace(/\\.[^.]+$/,''),artist:name,album:'Neizdano · local audio',art:'',src:URL.createObjectURL(file)});});currentQueue=localAudioFiles.slice();if(currentQueue.length)playQueueTrack(currentQueue.length-1);event.target.value=''}
 function renderArtistTracks(name){const el=document.getElementById('artistTrackList');if(!el)return;const rows=loadTracks().filter(t=>t.artist===name);el.innerHTML=rows.length?rows.map(renderTrackRow).join(''):'<p class="note">Tukaj se bodo prikazali tvoji dovoljeni unreleased posnetki.</p>'}
 function renderArchiveTracks(){const all=loadTracks();const archive=document.getElementById('archiveTracks');if(archive)archive.innerHTML=all.length?all.slice().reverse().map(renderTrackRow).join(''):'<p class="note">Še ni dovoljenih unreleased posnetkov. Odpri profil izvajalca in dodaj zvočno datoteko, ki jo smeš deliti.</p>';const home=document.getElementById('homeTrackArchive');if(home)home.innerHTML=all.length?all.slice().reverse().slice(0,3).map(renderTrackRow).join(''):'<p class="note">Arhiv vsebuje samo tvoje ali od izvajalca odobrene zvočne datoteke.</p>'}
 
-function renderLibrary(){document.getElementById('libraryItems').innerHTML=[...saved].map(n=>`<div class="song"><div class="songart" role="button" tabindex="0" aria-label="Open ${esc(n)}" onclick="openArtist(decodeURIComponent('${enc(n)}'))" onkeydown="tileKey(event,decodeURIComponent('${enc(n)}'))">♫</div><div class="songinfo" role="button" tabindex="0" onclick="openArtist(decodeURIComponent('${enc(n)}'))" onkeydown="tileKey(event,decodeURIComponent('${enc(n)}'))"><b>${esc(n)}</b><small>Saved artist · Open profile</small></div><button class="heart" aria-label="Remove ${esc(n)} from library" onclick="saveArtist(decodeURIComponent('${enc(n)}'))">−</button></div>`).join('')||'<p class="note">Your library is empty.</p>'}
-function renderLiked(){document.getElementById('likedItems').innerHTML=[...liked].map(n=>`<div class="song"><div class="songart" role="button" tabindex="0" aria-label="Open ${esc(n)}" onclick="openArtist(decodeURIComponent('${enc(n)}'))" onkeydown="tileKey(event,decodeURIComponent('${enc(n)}'))">♥</div><div class="songinfo" role="button" tabindex="0" onclick="openArtist(decodeURIComponent('${enc(n)}'))" onkeydown="tileKey(event,decodeURIComponent('${enc(n)}'))"><b>${esc(n)}</b><small>Liked artist · Open profile</small></div><button class="heart" aria-label="Remove ${esc(n)} from liked" onclick="toggleLike(decodeURIComponent('${enc(n)}'))">×</button></div>`).join('')||'<p class="note">No favourites yet. Open an artist and tap ♡.</p>'}
+function renderKnjižnica(){document.getElementById('libraryItems').innerHTML=[...saved].map(n=>`<div class="song"><div class="songart" role="button" tabindex="0" aria-label="Open ${esc(n)}" onclick="openArtist(decodeURIComponent('${enc(n)}'))" onkeydown="tileKey(event,decodeURIComponent('${enc(n)}'))">♫</div><div class="songinfo" role="button" tabindex="0" onclick="openArtist(decodeURIComponent('${enc(n)}'))" onkeydown="tileKey(event,decodeURIComponent('${enc(n)}'))"><b>${esc(n)}</b><small>Saved artist · Open profile</small></div><button class="heart" aria-label="Remove ${esc(n)} from library" onclick="saveArtist(decodeURIComponent('${enc(n)}'))">−</button></div>`).join('')||'<p class="note">Your library is empty.</p>'}
+function renderPriljubljeno(){document.getElementById('likedItems').innerHTML=[...liked].map(n=>`<div class="song"><div class="songart" role="button" tabindex="0" aria-label="Open ${esc(n)}" onclick="openArtist(decodeURIComponent('${enc(n)}'))" onkeydown="tileKey(event,decodeURIComponent('${enc(n)}'))">♥</div><div class="songinfo" role="button" tabindex="0" onclick="openArtist(decodeURIComponent('${enc(n)}'))" onkeydown="tileKey(event,decodeURIComponent('${enc(n)}'))"><b>${esc(n)}</b><small>Priljubljeno artist · Open profile</small></div><button class="heart" aria-label="Remove ${esc(n)} from liked" onclick="toggleLike(decodeURIComponent('${enc(n)}'))">×</button></div>`).join('')||'<p class="note">No favourites yet. Open an artist and tap ♡.</p>'}
 const audio=document.getElementById('audioPlayer');
 function formatTime(v){if(!Number.isFinite(v))return '0:00';return Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0')}
 function setPlayerInfo(t){document.getElementById('trackTitle').textContent=t.title;document.getElementById('trackArtist').textContent=t.artist+(t.album?' · '+t.album:'');document.getElementById('nowArt').textContent='♫';if(t.art)document.getElementById('nowArt').innerHTML='<img src="'+esc(t.art)+'" style="width:38px;height:38px;object-fit:cover;border-radius:9px" alt="">';document.getElementById('playerStatus').textContent='Predvajanje predogleda / dovoljene datoteke'}
 function playQueueTrack(i){if(!currentQueue[i]||!currentQueue[i].src){document.getElementById('playerStatus').textContent='Za to skladbo ni predogleda';return}currentTrackIndex=i;const t=currentQueue[i];setPlayerInfo(t);audio.src=t.src;audio.play().then(()=>{document.getElementById('playIcon').textContent='Ⅱ'}).catch(()=>{document.getElementById('playerStatus').textContent='Predvajanje ni na voljo'})}
-function playSavedTrack(i){const rows=loadTracks();if(!rows[i])return;currentQueue=rows.map(x=>({title:x.title,artist:x.artist,album:'Unreleased · dovoljeno',src:x.url,art:'',duration:0}));playQueueTrack(i)}
+function playSavedTrack(i){const rows=loadTracks();if(!rows[i])return;currentQueue=rows.map(x=>({title:x.title,artist:x.artist,album:'Neizdano · dovoljeno',src:x.url,art:'',duration:0}));playQueueTrack(i)}
 function togglePlayback(){if(!audio.src){document.getElementById('playerStatus').textContent='Najprej izberi skladbo s predogledom';return}if(audio.paused)audio.play().then(()=>document.getElementById('playIcon').textContent='Ⅱ').catch(()=>{});else{audio.pause();document.getElementById('playIcon').textContent='▶'}}
 function nextTrack(){if(currentTrackIndex<currentQueue.length-1)playQueueTrack(currentTrackIndex+1);else document.getElementById('playerStatus').textContent='Konec čakalne vrste'}
 function previousTrack(){if(audio.currentTime>3){audio.currentTime=0;return}if(currentTrackIndex>0)playQueueTrack(currentTrackIndex-1)}
 function seekTrack(e){if(!Number.isFinite(audio.duration)||!audio.duration)return;const r=e.currentTarget.getBoundingClientRect();audio.currentTime=((e.clientX-r.left)/r.width)*audio.duration}
 audio.addEventListener('timeupdate',()=>{const pct=audio.duration?audio.currentTime/audio.duration*100:0;document.getElementById('playerProgressFill').style.width=pct+'%';document.getElementById('currentTime').textContent=formatTime(audio.currentTime);document.getElementById('totalTime').textContent=formatTime(audio.duration)});
 audio.addEventListener('ended',nextTrack);audio.addEventListener('pause',()=>{document.getElementById('playIcon').textContent='▶'});audio.addEventListener('play',()=>{document.getElementById('playIcon').textContent='Ⅱ'});
-async function loadArtistPhotos(){let cache={};try{cache=JSON.parse(localStorage.getItem('unreleased-artist-photos')||'{}')||{}}catch(e){};for(const a of artists){if(cache[a.name])a.photoUrl=cache[a.name]}let changed=false;for(let i=0;i<artists.length;i+=5){await Promise.all(artists.slice(i,i+5).map(async a=>{if(a.photoUrl||(a.key&&photos[a.key]))return;try{const response=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(a.name));if(!response.ok)return;const data=await response.json();const url=data.thumbnail?.source||data.originalimage?.source;if(url&&url.startsWith('https://')){a.photoUrl=url;cache[a.name]=url;changed=true}}catch(e){}}))}if(changed){try{localStorage.setItem('unreleased-artist-photos',JSON.stringify(cache))}catch(e){};render();renderSearch()}}
+async function loadArtistPhotos(){let cache={};try{cache=JSON.parse(localStorage.getItem('unreleased-artist-photos')||'{}')||{}}catch(e){};for(const a of artists){if(cache[a.name])a.photoUrl=cache[a.name]}const priority=artists.slice(0,12);for(let i=0;i<priority.length;i+=3){await Promise.all(priority.slice(i,i+3).map(async a=>{if(a.photoUrl)return;try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(a.name));if(!r.ok)return;const d=await r.json();const u=d.thumbnail?.source||d.originalimage?.source;if(u&&u.startsWith('https://')){a.photoUrl=u;cache[a.name]=u}}catch(e){}}))}try{localStorage.setItem('unreleased-artist-photos',JSON.stringify(cache))}catch(e){};render();renderIskanje()}
+async function ensureArtistPhoto(a){if(!a||a.photoUrl)return;try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(a.name));if(!r.ok)return;const d=await r.json();const u=d.thumbnail?.source||d.originalimage?.source;if(!u||!u.startsWith('https://'))return;a.photoUrl=u;let c={};try{c=JSON.parse(localStorage.getItem('unreleased-artist-photos')||'{}')||{}}catch(e){}c[a.name]=u;try{localStorage.setItem('unreleased-artist-photos',JSON.stringify(c))}catch(e){};if(document.getElementById('artistPage').classList.contains('active'))openArtist(a.name);else{render();renderIskanje()}}catch(e){}}
 function loadCachedArtistPhotos(){try{const cache=JSON.parse(localStorage.getItem('unreleased-artist-photos')||'{}')||{};for(const a of artists){if(cache[a.name])a.photoUrl=cache[a.name]}}catch(e){}}
-loadCachedArtistPhotos();render();renderSearch();
+loadCachedArtistPhotos();render();renderIskanje();loadArtistPhotos();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",async()=>{try{const registration=await navigator.serviceWorker.register("./sw.js");await registration.update()}catch(e){}})}</script></body></html>
