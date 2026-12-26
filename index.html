@@ -266,7 +266,8 @@ function openArtist(name){
 
 function showArtistMusic(which){const u=document.getElementById('unreleasedSection'),r=document.getElementById('releasedSection'),ub=document.getElementById('unreleasedChoice'),rb=document.getElementById('releasedChoice');if(!u||!r)return;u.hidden=which!=='unreleased';r.hidden=which!=='released';ub.classList.toggle('active',which==='unreleased');rb.classList.toggle('active',which==='released');if(which==='released')renderOfficialTracks(document.querySelector('#artistProfile h2')?.textContent||'');}
 function addAuthorizedTrackLink(name){const input=document.getElementById('trackUrlInput'),url=(input?.value||'').trim();if(!url)return;try{const u=new URL(url);if(u.protocol!=='https:'||!(/\.(mp3|m4a|aac|wav|ogg|mp4)(\?|#|$)/i.test(u.href)))throw new Error('URL');const rows=loadTracks();rows.push({title:decodeURIComponent(u.pathname.split('/').pop()||'Neizdana skladba'),artist:name,url:u.href});localStorage.setItem('unreleased-track-links',JSON.stringify(rows));input.value='';renderArtistTracks(name);renderArchiveTracks();}catch(e){if(input)input.setCustomValidity('Uporabi HTTPS povezavo do neposredne zvočne datoteke (MP3, M4A, AAC, WAV, OGG ali MP4).');input?.reportValidity();input?.setCustomValidity('');}}
-\nlet currentQueue=[],currentTrackIndex=-1;
+
+let currentQueue=[],currentTrackIndex=-1;
 async function renderOfficialTracks(name){
  const el=document.getElementById('officialTrackList'),albums=document.getElementById('artistAlbums');if(!el)return;
  el.innerHTML='<p class="note">Nalagam skladbe in albume…</p>';if(albums)albums.innerHTML='';
